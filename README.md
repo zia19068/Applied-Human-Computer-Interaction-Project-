@@ -1,4 +1,4 @@
-# 🎓 HCI Project
+# 🎓 Applied Human And Computer Interaction Project
 
 🏫 Class Section: BCS-5K
 
