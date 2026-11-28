@@ -1,5 +1,7 @@
 # 🎓 HCI Project
 
+🏫 Class Section: BCS-5K
+
 ## 📦 Submission Requirements
 
 1. 📝 Submit the project report in DOCX format.
