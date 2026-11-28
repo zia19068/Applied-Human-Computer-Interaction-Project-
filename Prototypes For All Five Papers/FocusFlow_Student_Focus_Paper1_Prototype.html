@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FocusFlow — Student Study Workspace</title>
+<style>
+:root{--ink:#17243a;--muted:#718096;--line:#e8edf3;--bg:#f5f7fb;--white:#fff;--purple:#6558d3;--purple2:#eeeaff;--green:#16866b;--amber:#f0ad4e;--nav:#1d2740}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0} .app{min-height:100vh;display:grid;grid-template-columns:238px 1fr}
+.sidebar{background:var(--nav);color:#fff;padding:27px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.4px;padding:0 10px}
+.logo{width:34px;height:34px;border-radius:11px;background:#8b80f4;display:grid;place-items:center;font-weight:900;color:white}
+.side-label{color:#8793ae;font-size:11px;font-weight:700;letter-spacing:1.4px;padding:0 12px;margin-bottom:8px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{display:flex;align-items:center;gap:12px;background:transparent;color:#aeb8ce;text-align:left;padding:12px;border-radius:12px;font-weight:600}
+.nav button.active,.nav button:hover{background:#303b58;color:#fff}.nav .ico{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;background:#2a3552;border:1px solid #3a4664;border-radius:16px;padding:15px;color:#c7d0e3}
+.sidebar-bottom strong{display:block;color:white;margin-bottom:4px}.sidebar-bottom p{font-size:12px;margin:0 0 12px;color:#aab6ce}
+.main{padding:28px clamp(18px,4vw,54px);max-width:1500px;width:100%;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:29px;gap:16px}
+.crumb{font-size:12px;color:var(--muted);margin-bottom:4px}.heading{font-size:28px;letter-spacing:-.8px;font-weight:780;margin:0}.user{display:flex;align-items:center;gap:10px;color:#4e5c72;font-weight:650}
+.avatar{width:38px;height:38px;border-radius:50%;background:#d9d5ff;color:#5549b9;display:grid;place-items:center;font-weight:800}
+.hello{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.hello h2{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}.hello p{margin:0;color:var(--muted)}
+.primary{background:var(--purple);color:white;padding:12px 17px;border-radius:12px;font-weight:700;box-shadow:0 6px 16px #6558d326}.primary:hover{background:#5548c2}
+.soft{background:#f0efff;color:#5c50c8;padding:10px 14px;border-radius:11px;font-weight:700}.outline{background:#fff;border:1px solid var(--line);color:#536177;padding:10px 14px;border-radius:11px;font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.stat-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#f1efff;color:#6558d3}.stat:nth-child(2) .stat-icon{background:#e8f7f1;color:#16866b}.stat:nth-child(3) .stat-icon{background:#fff3e2;color:#b97921}
+.stat small{display:block;color:var(--muted);font-weight:600;margin-bottom:2px}.stat strong{font-size:22px;letter-spacing:-.5px}
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel-head h3{font-size:17px;margin:0;letter-spacing:-.3px}.tag{font-size:11px;font-weight:800;background:#f1efff;color:#6356cc;border-radius:7px;padding:6px 9px}
+.task{border:1px solid #e6e9f3;border-radius:15px;padding:17px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;transition:.2s}
+.task.selected{border-color:#aaa2f5;background:#fbfaff;box-shadow:0 0 0 3px #f2efff}
+.check{width:22px;height:22px;border:1.5px solid #cbd3df;border-radius:7px;flex:0 0 auto;background:#fff;display:grid;place-items:center;color:white;font-size:13px}
+.task.done .check{background:var(--green);border-color:var(--green)}.task-body{flex:1;min-width:0}.task-title{font-weight:750;font-size:15px;margin-bottom:5px}.task-meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}.task-desc{font-size:13px;color:#718096;margin:9px 0 0}
+.task-action{background:#f3f1ff;color:#6356ca;padding:8px 11px;border-radius:9px;font-size:12px;font-weight:750;white-space:nowrap}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:650;margin:18px 0 8px}.bar{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#7569df,#9b91f4);border-radius:99px;width:42%;transition:width .3s}
+.rightcol{display:flex;flex-direction:column;gap:18px}
+.timer-card{background:linear-gradient(145deg,#6b60d8,#5145b6);color:#fff;border-radius:18px;padding:23px;position:relative;overflow:hidden}
+.timer-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #ffffff25;right:-75px;top:-70px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 48px #ffffff08}
+.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#e4e1ff;position:relative;z-index:1}
+.timer{font-size:47px;letter-spacing:-2px;font-weight:800;text-align:center;margin:18px 0 4px;font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.timer-sub{text-align:center;color:#d9d5ff;font-size:12px;margin-bottom:18px;position:relative;z-index:1}
+.timer-actions{display:flex;justify-content:center;gap:9px;position:relative;z-index:1}.timer-actions button{background:#fff;color:#594dc3;padding:10px 16px;border-radius:10px;font-weight:800}.timer-actions .ghost{background:#ffffff20;color:white;border:1px solid #ffffff35}
+.small-panel{padding:19px}.focus-toggle{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px}.switch{width:43px;height:25px;border-radius:99px;background:#cbd3df;padding:3px;transition:.2s}.switch span{display:block;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}.switch.on{background:var(--green)}.switch.on span{transform:translateX(18px)}
+.hint{font-size:12px;color:var(--muted);margin:0}.resume{display:flex;gap:12px;align-items:center;background:#fff8eb;border:1px solid #f5e4c7;border-radius:13px;padding:13px;margin-top:14px}.resume-icon{width:34px;height:34px;border-radius:10px;background:#ffedcf;display:grid;place-items:center;color:#a56b17}.resume strong{font-size:13px;display:block}.resume p{font-size:11px;color:#8a7759;margin:2px 0 0}
+.ai-box{border:1px solid #e6e2ff;background:#faf9ff;border-radius:13px;padding:15px}.ai-box p{font-size:13px;color:#667085;margin:7px 0 12px}.ai-actions{display:flex;gap:8px;flex-wrap:wrap}.ai-actions button{font-size:12px;padding:8px 11px;border-radius:9px;font-weight:750}
+.notice{font-size:12px;color:#8b96a8;text-align:center;margin:20px 0 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#202a43;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 12px 35px #17243a30;display:none;z-index:20;font-size:13px}
+.modal-back{position:fixed;inset:0;background:#17243a70;display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal{background:#fff;border-radius:20px;padding:26px;max-width:440px;width:100%;box-shadow:0 20px 70px #17243a30}.modal h3{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:14px}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+@media(max-width:1000px){.app{grid-template-columns:76px 1fr}.sidebar{padding:22px 12px}.brand{justify-content:center;padding:0}.brand-text,.side-label,.nav .label,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:13px}.content{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr}.stats{gap:10px}.stat{padding:14px}}
+@media(max-width:650px){.main{padding:20px 14px}.topbar{margin-bottom:20px}.heading{font-size:23px}.hello{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}.rightcol{display:flex}.panel{padding:17px}.task{padding:13px}.task-action{display:none}.timer{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">f</div><span class="brand-text">focusflow</span></div>
+<div><div class="side-label">WORKSPACE</div><nav class="nav">
+<button class="active" onclick="navSelect(this)"><span class="ico">▦</span><span class="label">My dashboard</span></button>
+<button onclick="navSelect(this);toast('Your study plan is ready to review.')"><span class="ico">▤</span><span class="label">My study plan</span></button>
+<button onclick="navSelect(this);toast('Progress view selected.')"><span class="ico">◴</span><span class="label">My progress</span></button>
+<button onclick="navSelect(this);toast('Settings are demo-only in this prototype.')"><span class="ico">⚙</span><span class="label">Settings</span></button>
+</nav></div>
+<div class="sidebar-bottom"><strong>Small steps add up.</strong><p>Stay with one task. You’re making progress.</p><button class="soft" onclick="toast('You’ve got this — one step at a time!')">A little motivation</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="crumb">Workspace / Dashboard</div><h1 class="heading">My dashboard</h1></div><div class="user"><div class="avatar">S</div><span>Student</span></div></header>
+<section class="hello"><div><h2>Good study session ✨</h2><p>Let’s make your next 25 minutes count.</p></div><button class="primary" onclick="startFocus()">▶ &nbsp; Start focus session</button></section>
+<section class="stats">
+<div class="stat"><div class="stat-icon">◷</div><div><small>Focus today</small><strong id="focusToday">45 <small style="display:inline;font-size:13px">min</small></strong></div></div>
+<div class="stat"><div class="stat-icon">✓</div><div><small>Tasks completed</small><strong id="doneCount">2 <small style="display:inline;font-size:13px">of 5</small></strong></div></div>
+<div class="stat"><div class="stat-icon">♧</div><div><small>Focus streak</small><strong>3 <small style="display:inline;font-size:13px">days</small></strong></div></div>
+</section>
+<section class="content">
+<div class="panel">
+<div class="panel-head"><h3>Today’s study plan</h3><span class="tag">3 tasks left</span></div>
+<div class="task selected" id="task1" onclick="selectTask(1)">
+<div class="check" id="check1"></div><div class="task-body"><div class="task-title">Read research paper</div><div class="task-meta"><span>📘 HCI Research</span><span>•</span><span>25 min</span></div><p class="task-desc">Read the introduction and highlight the main problem.</p></div><button class="task-action" onclick="event.stopPropagation();selectTask(1);startFocus()">Focus</button>
+</div>
+<div class="task" id="task2" onclick="selectTask(2)">
+<div class="check" id="check2"></div><div class="task-body"><div class="task-title">Write a short summary</div><div class="task-meta"><span>✍️ Assignment</span><span>•</span><span>20 min</span></div><p class="task-desc">Write 4–5 lines in your own words.</p></div><button class="task-action" onclick="event.stopPropagation();selectTask(2);startFocus()">Focus</button>
+</div>
+<div class="task" id="task3" onclick="selectTask(3)">
+<div class="check" id="check3"></div><div class="task-body"><div class="task-title">Prepare presentation notes</div><div class="task-meta"><span>🎤 Presentation</span><span>•</span><span>15 min</span></div><p class="task-desc">Turn the key points into simple speaking notes.</p></div><button class="task-action" onclick="event.stopPropagation();selectTask(3);startFocus()">Focus</button>
+</div>
+<div class="progress-row"><span>Daily progress</span><span id="progressText">2 of 5 tasks · 40%</span></div><div class="bar"><span id="progressBar" style="width:40%"></span></div>
+<div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="outline" onclick="completeSelected()">✓ Mark selected task complete</button></div>
+<div class="resume"><div class="resume-icon">↩</div><div style="flex:1"><strong>Pick up where you left off</strong><p id="resumeText">Last time: highlighted the research problem</p></div><button class="soft" onclick="resumeTask()">Resume</button></div>
+</div>
+<div class="rightcol">
+<div class="timer-card">
+<div class="timer-top"><span>FOCUS TIMER</span><span>◉ Deep work</span></div>
+<div class="timer" id="timer">25:00</div><div class="timer-sub" id="timerSub">Ready when you are</div>
+<div class="timer-actions"><button id="timerBtn" onclick="toggleTimer()">Start timer</button><button class="ghost" onclick="resetTimer()">Reset</button></div>
+</div>
+<div class="panel small-panel">
+<div class="panel-head"><h3>Keep distractions away</h3><span class="tag">Focus mode</span></div>
+<div class="focus-toggle"><div><strong style="font-size:14px">Quiet workspace</strong><p class="hint" id="quietStatus">Notifications are allowed</p></div><button class="switch" id="quietSwitch" aria-label="Toggle quiet workspace" onclick="toggleQuiet()"><span></span></button></div>
+<p class="hint">Turn this on when you need a little space to concentrate.</p>
+</div>
+<div class="panel small-panel">
+<div class="panel-head"><h3>Need a little help?</h3><span class="tag">Study buddy</span></div>
+<div class="ai-box"><strong style="font-size:14px">Want a quick explanation?</strong><p>Ask for one small hint without leaving your study task.</p><div class="ai-actions"><button class="soft" onclick="showHint()">Give me a hint</button><button class="outline" onclick="hideHint()">Not now</button></div><p id="hintText" style="display:none;color:#554bb8;margin-bottom:0">Start by finding the paper’s main question. Ask: “What problem are the authors trying to solve?”</p></div>
+</div>
+</div>
+<p class="notice">Demo prototype · Changes are simulated locally for presentation.</p>
+</main></div>
+<div class="modal-back" id="modal"><div class="modal"><div class="tag" style="display:inline-block;margin-bottom:12px">TASK INTERRUPTED</div><h3>Ready to get back to it?</h3><p>You were reading the HCI research paper. You had highlighted the problem statement. Let’s continue from that step — no need to start over.</p><div class="modal-actions"><button class="outline" onclick="closeModal()">Later</button><button class="primary" onclick="closeModal();toast('Resumed: continue reading the problem statement.')">Resume my task</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+let selected=1, running=false, quiet=false, seconds=1500, interval=null, completed=new Set([4,5]);
+const titles={1:"Read research paper",2:"Write a short summary",3:"Prepare presentation notes"};
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function navSelect(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function selectTask(n){selected=n;document.querySelectorAll('.task').forEach(t=>t.classList.remove('selected'));document.getElementById('task'+n).classList.add('selected');document.getElementById('resumeText').textContent=n===1?'Last time: highlighted the research problem':n===2?'Last time: noted the main idea':'Last time: collected the key points';toast('Selected: '+titles[n])}
+function startFocus(){if(!running){running=true;document.getElementById('timerBtn').textContent='Pause timer';document.getElementById('timerSub').textContent='You’re in a focus session';interval=setInterval(()=>{if(seconds>0){seconds--;renderTimer()}else{clearInterval(interval);running=false;document.getElementById('timerBtn').textContent='Start timer';document.getElementById('timerSub').textContent='Session complete — nice work!';toast('Focus session complete!')}},1000)}else{toast('Your focus session is already running.')}}
+function toggleTimer(){if(running){clearInterval(interval);running=false;document.getElementById('timerBtn').textContent='Continue';document.getElementById('timerSub').textContent='Paused — take a breath';}else startFocus()}
+function resetTimer(){clearInterval(interval);running=false;seconds=1500;renderTimer();document.getElementById('timerBtn').textContent='Start timer';document.getElementById('timerSub').textContent='Ready when you are'}
+function renderTimer(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+function toggleQuiet(){quiet=!quiet;document.getElementById('quietSwitch').classList.toggle('on',quiet);document.getElementById('quietStatus').textContent=quiet?'Notifications are muted in this demo':'Notifications are allowed';toast(quiet?'Quiet workspace is on. Fewer distractions.':'Quiet workspace is off.')}
+function showHint(){document.getElementById('hintText').style.display='block';toast('A small hint is ready — stay on your task.')}
+function hideHint(){document.getElementById('hintText').style.display='none';toast('Hint closed. Your task is still here.')}
+function resumeTask(){selectTask(1);document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function completeSelected(){completed.add(selected);document.getElementById('check'+selected).textContent='✓';document.getElementById('task'+selected).classList.add('done');let count=completed.size;document.getElementById('doneCount').innerHTML=count+' <small style="display:inline;font-size:13px">of 5</small>';document.getElementById('progressText').textContent=count+' of 5 tasks · '+Math.round(count/5*100)+'%';document.getElementById('progressBar').style.width=(count/5*100)+'%';toast('Task marked complete!')}
+document.querySelectorAll('.task').forEach((el,i)=>{el.addEventListener('dblclick',()=>completeSelected())});
+</script>
+</body></html>
