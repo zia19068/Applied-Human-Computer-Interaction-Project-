@@ -18,4 +18,4 @@
 | Name | Student ID | GitHub |
 |---|---|---|
 | 👨‍🎓 Muhammad Sarim | 24K-0885 | [🔗 GitHub](https://github.com/zia19068) |
-| 👨‍🎓 Zia Ur Rehman | 24K-0817 | [🔗 GitHub](https://github.com/zia19068) |
+| 👨‍🎓 Zia Ur Rehman | 24K-0817 | [🔗 @zia19068](https://github.com/zia19068) |
